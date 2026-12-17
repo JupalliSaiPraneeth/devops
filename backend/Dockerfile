@@ -1,15 +1,11 @@
 FROM python:3.11-slim
-
 WORKDIR /app
-
-RUN apt-get update && apt-get install -y --no-install-recommends git curl && rm -rf /var/lib/apt/lists/*
-
+RUN echo "precedence ::ffff:0:0/96  100" >> /etc/gai.conf \
+    && apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
+RUN pip install --no-cache-dir --default-timeout=30 --retries 3 -i https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com -r requirements.txt
 COPY app ./app
-
 ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
-
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
