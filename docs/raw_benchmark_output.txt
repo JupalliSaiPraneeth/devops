@@ -1,0 +1,35 @@
+=== Environment Metadata ===
+Python: 3.9.6 | OS: Darwin 25.6.0 | Machine: arm64
+
+=== Experiment 1: 200-Sample YAML Validation ===
+  valid_samples: 100
+  fault_samples: 100
+  faults_detected: 100
+  detection_rate_pct: 100.0
+  false_positives: 0
+  false_positive_rate_pct: 0.0
+  layer_breakdown: {'syntax': '20/20', 'schema': '30/30', 'policy': '50/50'}
+  avg_validation_ms: 1.028
+  median_validation_ms: 1.12
+  p95_validation_ms: 1.165
+
+=== Experiment 2: Policy-Aware Environment Drift Detection ===
+  clean_pairs_tested: 20
+  clean_false_positives: 0
+  avg_intentional_overrides_per_pair: 10.0
+  seeded_drift_pairs_tested: 20
+  seeded_drift_detected: 20
+  drift_detection_rate_pct: 100.0
+  total_drift_anomalies_flagged: 40
+
+=== Experiment 3: Concurrent Load Benchmark (Live Uvicorn) ===
+  {'concurrent_users': 1, 'total_requests': 4, 'avg_ms': 6.31, 'median_ms': 6.21, 'p95_ms': 6.62, 'rps': 156.59, 'failure_rate_pct': 0.0}
+  {'concurrent_users': 5, 'total_requests': 20, 'avg_ms': 16.81, 'median_ms': 17.29, 'p95_ms': 23.54, 'rps': 266.29, 'failure_rate_pct': 0.0}
+  {'concurrent_users': 10, 'total_requests': 40, 'avg_ms': 32.21, 'median_ms': 30.38, 'p95_ms': 65.05, 'rps': 266.55, 'failure_rate_pct': 0.0}
+  {'concurrent_users': 25, 'total_requests': 100, 'avg_ms': 91.05, 'median_ms': 75.34, 'p95_ms': 195.41, 'rps': 234.14, 'failure_rate_pct': 0.0}
+  {'concurrent_users': 50, 'total_requests': 200, 'avg_ms': 203.76, 'median_ms': 190.59, 'p95_ms': 372.76, 'rps': 202.01, 'failure_rate_pct': 0.0}
+
+=== Experiment 4: Configuration Recovery & Rollback ===
+  rollback_success: True
+  new_version_created: 3
+  rollback_duration_ms: 59.68

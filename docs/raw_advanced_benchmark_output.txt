@@ -1,0 +1,13 @@
+=== Environment Metadata ===
+Python: 3.9.6 | OS: Darwin 25.6.0 | Machine: arm64
+
+=== Experiment 5: Scripted Baseline vs. ConfigGuard ===
+  Validation: {'baseline_detection_rate_pct': 10.0, 'baseline_detected_count': 10, 'baseline_false_positives': 0, 'baseline_avg_ms': 1.068, 'configguard_detection_rate_pct': 100.0, 'configguard_detected_count': 100, 'configguard_false_positives': 0, 'configguard_avg_ms': 1.187}
+  Drift: {'baseline_true_positive_rate_pct': 100.0, 'baseline_false_positive_rate_pct': 100.0, 'configguard_true_positive_rate_pct': 100.0, 'configguard_false_positive_rate_pct': 0.0}
+  Rollback: scripted_file_copy_ms=0.227 | configguard_governed_rollback_ms=59.13
+
+=== Experiment 6: Extended Load Benchmark (50 to 1,500 Requests + CPU/Memory) ===
+  {'concurrent_users': 1, 'total_requests': 50, 'avg_ms': 6.05, 'median_ms': 6.1, 'p95_ms': 7.84, 'p99_ms': 8.51, 'rps': 164.44, 'failure_rate_pct': 0.0, 'peak_cpu_pct': 57.7, 'avg_rss_mb': 72.4, 'peak_rss_mb': 72.6}
+  {'concurrent_users': 10, 'total_requests': 300, 'avg_ms': 33.72, 'median_ms': 29.59, 'p95_ms': 64.04, 'p99_ms': 90.66, 'rps': 286.05, 'failure_rate_pct': 0.0, 'peak_cpu_pct': 110.6, 'avg_rss_mb': 75.3, 'peak_rss_mb': 76.6}
+  {'concurrent_users': 25, 'total_requests': 1000, 'avg_ms': 92.8, 'median_ms': 70.03, 'p95_ms': 200.29, 'p99_ms': 611.97, 'rps': 260.39, 'failure_rate_pct': 0.0, 'peak_cpu_pct': 119.4, 'avg_rss_mb': 79.5, 'peak_rss_mb': 80.2}
+  {'concurrent_users': 50, 'total_requests': 1500, 'avg_ms': 170.3, 'median_ms': 155.29, 'p95_ms': 283.16, 'p99_ms': 487.83, 'rps': 287.48, 'failure_rate_pct': 0.0, 'peak_cpu_pct': 118.5, 'avg_rss_mb': 84.5, 'peak_rss_mb': 86.1}
